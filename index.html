@@ -12,7 +12,7 @@
       const status = document.getElementById('status');
       status.textContent = 'Sending...';
       try {
-       await fetch('https://01m0dy9x06nb0ez1bk9mb2eh7f.hooks.webhookrelay.com', { method: 'POST', mode: 'no-cors' });
+       await fetch('http://192.168.1.211/api/webhook/-2BtxIVUMYSV-FdNtuPByBEyZ', { method: 'POST', mode: 'no-cors' });
 status.textContent = 'Request sent (check gate).';
       } catch (e) {
         status.textContent = 'Request sent (check gate).';
