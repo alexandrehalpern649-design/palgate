@@ -12,8 +12,8 @@
       const status = document.getElementById('status');
       status.textContent = 'Sending...';
       try {
-        const res = await fetch('https://01m0dy9x06nb0ez1bk9mb2eh7f.hooks.webhookrelay.com', { method: 'POST' });
-        status.textContent = res.ok ? 'Gate triggered!' : 'Error: ' + res.status;
+       await fetch('https://01m0dy9x06nb0ez1bk9mb2eh7f.hooks.webhookrelay.com', { method: 'POST', mode: 'no-cors' });
+status.textContent = 'Request sent (check gate).';
       } catch (e) {
         status.textContent = 'Request sent (check gate).';
       }
