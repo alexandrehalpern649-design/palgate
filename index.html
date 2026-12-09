@@ -1,1 +1,23 @@
-http://192.168.1.211/api/webhook/-2BtxIVUMYSV-FdNtuPByBEyZ
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Gate</title>
+</head>
+<body style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;">
+  <button onclick="openGate()" style="padding:24px 48px;font-size:24px;border-radius:12px;cursor:pointer;">Open Gate</button>
+  <p id="status"></p>
+  <script>
+    async function openGate() {
+      const status = document.getElementById('status');
+      status.textContent = 'Sending...';
+      try {
+        const res = await fetch('https://01m0dy9x06nb0ez1bk9mb2eh7f.hooks.webhookrelay.com', { method: 'POST' });
+        status.textContent = res.ok ? 'Gate triggered!' : 'Error: ' + res.status;
+      } catch (e) {
+        status.textContent = 'Request sent (check gate).';
+      }
+    }
+  </script>
+</body>
+</html>
